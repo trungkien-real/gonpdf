@@ -28,21 +28,6 @@ Không mở trực tiếp `index.html` bằng cách bấm đúp, trình duyệt 
 
 Mặc định dùng SQLite, tự tạo trong `storage/`. Muốn dùng MySQL: tạo database rỗng rồi điền `db.dsn`, `db.user`, `db.pass`. Bảng được tạo tự động.
 
-## Đưa lên mạng
-
-Cần VPS (hosting chia sẻ thường không chạy được LibreOffice):
-
-```sh
-docker build -t gonpdf .
-docker run -d -p 80:80 -v "$PWD/config.php:/var/www/app/config.php:ro" -v gonpdf-data:/var/www/app/storage gonpdf
-```
-
-Trước khi mở cho người lạ:
-- Dùng HTTPS (camera quét tài liệu cũng yêu cầu HTTPS).
-- Chạy LibreOffice trong container tách biệt, không cho ra mạng nội bộ. Đây là phần dễ bị tấn công nhất.
-- Đặt giới hạn dung lượng và lượt dùng phù hợp. Thêm xác nhận email, quên mật khẩu.
-- Ghostscript dùng giấy phép AGPL; xem điều khoản nếu dùng thương mại.
-
 ## Cấu trúc
 
 ```
@@ -56,11 +41,3 @@ storage/           dữ liệu: tài khoản, file lưu, link chia sẻ
 ```
 
 Thêm công cụ mới: viết một hàm trong `tools/` trả về `{ el, action, run }`, rồi thêm một dòng vào `registry.js`.
-
-## Khác với Smallpdf
-
-- Chưa có thanh toán, quản lý nhóm, ứng dụng di động/desktop, tiện ích mở rộng và đa ngôn ngữ.
-- Chữ ký là hình ảnh đặt lên trang, không phải chữ ký số có chứng thư.
-- Chỉnh sửa chỉ thêm nội dung lên trang, không sửa chữ có sẵn trong PDF.
-- PDF sang Word/Excel với bố cục phức tạp sẽ kém hơn dịch vụ thương mại.
-- Pages và HWP phụ thuộc bộ lọc của LibreOffice (HWP đời mới thường không đọc được).
