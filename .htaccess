@@ -1,0 +1,6 @@
+# Chặn truy cập trực tiếp nếu cả thư mục dự án nằm trong web root
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(config.*\.php|src|storage)(/|$) - [F]
+RewriteRule ^$ public/ [R=302,L]
+</IfModule>
