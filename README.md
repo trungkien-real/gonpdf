@@ -2,7 +2,7 @@
 
 Bộ công cụ PDF trực tuyến viết bằng **JavaScript thuần và PHP**, gồm 49 công cụ: nén, ghép, cắt, chỉnh sửa, ký, chuyển đổi định dạng, OCR và AI. Phần lớn công cụ chạy ngay trên trình duyệt, file không rời máy người dùng.
 
-Đây là dự án cá nhân để học và thực hành, lấy cảm hứng từ các website công cụ PDF phổ biến. Dự án không liên kết với bất kỳ dịch vụ thương mại nào, và toàn bộ tên, giao diện, mã nguồn đều viết riêng.
+Đây là dự án cá nhân để học và thực hành. Dự án không liên kết với bất kỳ dịch vụ thương mại nào, và toàn bộ tên, giao diện, mã nguồn đều viết riêng.
 
 ## Điểm nổi bật
 
